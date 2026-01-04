@@ -1,0 +1,79 @@
+.interact-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interact-key {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(20, 20, 28, 0.95) 0%, rgba(30, 30, 40, 0.9) 100%);
+  border: 3px solid;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.interact-key::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+  border-radius: 13px 13px 0 0;
+}
+
+.interact-key::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.key-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+  position: relative;
+  z-index: 1;
+}
+
+.interact-text {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, rgba(20, 20, 25, 0.95) 0%, rgba(30, 30, 38, 0.9) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.interact-text span {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px currentColor;
+}
+
+/* Hover 动画效果 - 用于调试 */
+.interact-key:hover {
+  transform: scale(1.05);
+}
+
+.interact-key:hover .key-label {
+  animation: pulse 0.5s ease-in-out infinite;
+}

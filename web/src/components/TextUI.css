@@ -1,0 +1,104 @@
+.text-ui {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 48px;
+  background: linear-gradient(135deg, rgba(20, 20, 25, 0.95) 0%, rgba(35, 35, 45, 0.92) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.text-ui::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.text-ui::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 61, 61, 0.4), transparent);
+}
+
+.text-ui-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.text-ui-main {
+  display: flex;
+  align-items: center;
+}
+
+.text-ui-text {
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+}
+
+.text-ui-sub {
+  display: flex;
+  align-items: center;
+}
+
+.text-ui-subtext {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+
+.text-ui-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 24px;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.indicator-light {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #1a1a1a;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.indicator-light.active {
+  animation: glow 1.5s ease-in-out infinite;
+}
+
+.indicator-light::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  border-radius: 4px;
+  background: inherit;
+  filter: brightness(1.2);
+}
